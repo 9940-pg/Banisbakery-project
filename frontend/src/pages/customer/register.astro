@@ -1,0 +1,18 @@
+---
+import "../../styles/global.css";
+import RegisterIsland from "../../components/customer/RegisterIsland.jsx";
+---
+
+<main class="w-full">
+  <section class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="flex w-full max-w-4xl bg-white rounded-lg shadow-lg overflow-hidden">
+      <div class="w-full md:w-1/2 p-6">
+        <h2 class="text-3xl font-bold mb-6 text-center text-gray-800">
+          Create Your Account
+        </h2>
+        <RegisterIsland client:load />
+      </div>
+     <img src="/images/heroimg1.webp" alt="Login Image" class="w-full h-full object-cover">
+    </div>
+  </section>
+</main>

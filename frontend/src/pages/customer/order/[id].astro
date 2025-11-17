@@ -1,0 +1,21 @@
+---
+import CustomerLayout from "../../../layouts/CustomerLayout.astro";
+import OrderDetails from "../../../components/customer/OrderDetails.jsx";
+
+export async function getStaticPaths() {
+  return []; // ✅ required for dynamic routes
+}
+
+export const prerender = false; // ✅ enables SSR
+
+const { id } = Astro.params;
+---
+
+<CustomerLayout title={`Order #${id} - Banis Bakeries`}>
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <OrderDetails client:only="react" orderId={id} />
+
+    </div>
+  </section>
+</CustomerLayout>

@@ -1,0 +1,46 @@
+---
+import "../../styles/global.css";
+import LoginIsland from "../../components/admin/LoginIsland";
+---
+
+<!doctype html>
+<html lang="en" class="font-primaryfont">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="description" content="Banis Bakeries - Premium Cakes and Desserts Made with Love" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
+
+        <title>Banis Bakeries - Premium Cakes and Desserts Made with Love</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Aleo:wght@300;400;600;700&family=Manrope:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <main class="w-full">
+            <section class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-4">
+                <div class="flex w-full max-w-4xl bg-white rounded-lg shadow-lg overflow-hidden">
+                    <!-- Left Side - Login Form -->
+                    <div class="w-full md:w-1/2 p-8 md:px-12 md:py-32">
+                        <div class="text-center mb-8">
+                            <h2 class="text-2xl font-bold text-gray-800">Welcome back!</h2>
+                        </div>
+                        <LoginIsland client:load />
+                    </div>
+
+                    <!-- Right Side - Image -->
+                    <div class="hidden md:block md:w-1/2 bg-gray-100 relative">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <img src="/images/heroimg1.webp" alt="Login Image" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>

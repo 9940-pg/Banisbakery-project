@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+const { title, metaDescription } = Astro.props;
+import { ClientRouter } from "astro:transitions";
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+---
+<!DOCTYPE html>
+<html lang="en" class="font-primaryfont">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="description" content={metaDescription} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <link rel="icon" type="image/x-icon" href="/images/favicon.png">
+
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Aleo:wght@300;400;600;700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+</head>
+  <body>
+    <ClientRouter />
+    <Header client:load />
+    <main class="w-full">
+      <slot />
+    </main>
+    <Footer client:load />
+  </body>
+</html> 

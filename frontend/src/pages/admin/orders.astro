@@ -1,0 +1,12 @@
+---
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import OrdersReactWrapper from "../../components/admin/OrdersReactWrapper.jsx";
+---
+
+<AdminLayout title="Admin - Orders" metaDescription="Manage bakery orders">
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <OrdersReactWrapper client:load />
+    </div>
+  </section>
+</AdminLayout>

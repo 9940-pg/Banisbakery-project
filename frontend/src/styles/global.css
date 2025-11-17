@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@import 'primereact/resources/themes/lara-light-blue/theme.css';
+@import 'primereact/resources/primereact.min.css';
+@import 'primeicons/primeicons.css';
+
+
+@theme {
+    --font-primaryfont: "Manrope", sans-serif;
+    --font-headingfont: "Aleo", serif;
+    --color-primarycolor: #FA1E28;
+    --color-secondarycolor: #FBC81F;
+    --color-tertiarycolor: #E21722;
+}
+
+/* --color-primarycolor: #FA1E28;
+--color-secondarycolor: #FBC81F; */
+
+body {
+    font-family: var(--font-primaryfont);
+}
+h1,h2,h3,h4,h5,h6 {
+    font-family: var(--font-headingfont);
+    font-optical-sizing: auto;
+}
+
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Header navbar */
+#mainnavigation .dropdown-content {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+#mainnavigation .dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.slide-in-right {
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+}
+.slide-in-right.active {
+    transform: translateX(0);
+}
+#mainnavigation .fade-in {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+#mainnavigation .fade-in.active {
+    opacity: 1;
+}
+
+@media (min-width: 1024px) {
+    #mainnavigation.mainnavigation-fixed .rightlogo {
+        display: none;
+    }
+    #mainnavigation.mainnavigation-fixed .logo img {
+        width: 80px;
+    }
+    #mainnavigation.mainnavigation-fixed {
+        height: 50px;
+    }
+    #mainnavigation.mainnavigation-fixed .mainnavigation-link {
+        margin-top: 5px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(4px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+}
+
+@media (max-width: 767px) {
+    #mainnavigation.mainnavigation-fixed .logo img {
+        width: 60px;
+    }
+}
+
+
+/* heroanimation */
+.heroanimation {
+    background: url('../images/bakeryvector.webp') no-repeat;
+    background-size: contain;
+    animation: rotateanim 20s linear infinite
+}
+@keyframes rotateanim {
+    0% {
+        transform: rotate(0deg)
+    }
+    to {
+        transform: rotate(1turn)
+    }
+}
+
+/* Our products slider */
+.ourproducts-swiper-pagination-bullet-active {
+    background: var(--color-primarycolor) !important;
+    transform: scale(1.2);
+}
+
+/* ourproductssection */
+.ourproductssection {
+    width: 100%;
+}
+.ourproductssection .productsSwiper {
+    overflow: visible;
+    position: relative;
+}
+@media (min-width: 768px) {
+    .ourproductssection .productsSwiper:before,
+    .ourproductssection .productsSwiper:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 300%;
+        height: auto;
+        background: #fff;
+        opacity: 0.8;
+        z-index: 2;
+    }
+    .ourproductssection .productsSwiper:before {
+        left: 100%;
+    }
+    .ourproductssection .productsSwiper:after {
+        right: calc(100% + 1px);
+    }
+}
+.ourproductssection .product-card {
+    border-top: solid 1px #ddd;
+    border-right: solid 1px #ddd;
+    border-bottom: solid 1px #ddd;
+}
+.ourproductssection .swiper-wrapper .swiper-slide:first-child .product-card {
+    border-left: solid 1px #ddd;
+}
+.hotdealsproducts .product-card {
+    width: 100%;
+    border-top: solid 1px #ddd;
+    border-right: solid 1px #ddd;
+}
+.hotdealsproducts .hotdealsproducts-row {
+    border-left: solid 1px #ddd;
+    border-bottom: solid 1px #ddd;
+}
+
+/* shopby-category-section */
+.shopby-category-section .swiper-pagination-bullet {
+    width: 12px !important;
+    height: 12px !important;
+    background: #d1d5db !important;
+    opacity: 1 !important;
+    margin: 0 4px !important;
+    border-radius: 50% !important;
+}
+.shopby-category-section .swiper-pagination-bullet-active {
+    background: #dc2626 !important;
+}
+.shopby-category-section .swiper-button-prev:after,
+.shopby-category-section .swiper-button-next:after {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #4b5563 !important;
+}
+.shopby-category-section .swiper-button-prev,
+.shopby-category-section .swiper-button-next {
+    width: 40px !important;
+    height: 40px !important;
+    margin-top: -20px !important;
+}
+
+
+/* testimonial-section */
+.testimonial-section .testimonial-swiper {
+    padding-bottom: 60px;
+}
+.testimonial-section .swiper-button-prev,
+.testimonial-section .swiper-button-next {
+    color: var(--color-primarycolor);
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+.testimonial-section .swiper-button-prev:hover,
+.testimonial-section .swiper-button-next:hover {
+    background: var(--color-tertiarycolor);
+    color: white;
+    transform: scale(1.1);
+}
+.testimonial-section .swiper-button-prev::after,
+.testimonial-section .swiper-button-next::after {
+    font-size: 16px;
+    font-weight: bold;
+}
+.testimonial-section .swiper-pagination {
+    bottom: 20px !important;
+}
+.testimonial-section .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: #d1d5db;
+    opacity: 1;
+    transition: all 0.3s ease;
+}
+.testimonial-section .swiper-pagination-bullet-active {
+    background: var(--color-primarycolor);
+    transform: scale(1.2);
+}
+.testimonial-section .swiper-pagination-bullet:hover {
+    background: var(--color-tertiarycolor);
+}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .testimonial-section .swiper-button-prev,
+    .testimonial-section .swiper-button-next {
+        width: 36px;
+        height: 36px;
+        margin-top: -18px;
+    }
+    .testimonial-section .swiper-button-prev::after,
+    .testimonial-section .swiper-button-next::after {
+        font-size: 14px;
+    }
+}
+
+/* products-details-pagesection */
+.products-details-pagesection {
+    background: url('../images/productsbg.webp') no-repeat;
+    background-size: cover;
+}
+.products-details-pagesection .swiper-button-next, 
+.products-details-pagesection .swiper-button-prev {
+    color: var(--color-primarycolor);
+}
+.thumbSwiper .swiper-slide-thumb-active > div {
+  border: solid 1px var(--color-primarycolor);
+  border-radius: 0.5rem;
+}

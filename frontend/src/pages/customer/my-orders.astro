@@ -1,0 +1,12 @@
+---
+import CustomerLayout from '../../layouts/CustomerLayout.astro';
+import MyOrders from '../../components/customer/MyOrders.jsx';
+---
+
+<CustomerLayout title="My Orders - Banis Bakeries" metaDescription="View your Banis Bakery orders">
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <MyOrders client:load />
+    </div>
+  </section>
+</CustomerLayout>

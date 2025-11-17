@@ -1,0 +1,239 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import ProductSlider from '../../components/homepage/ProductSlider'
+import TestimonialSlider from '../../components/homepage/TestimonialSlider';
+import ProductGallery from '../../components/productspage/ProductGallery';
+import ProductInformation from '../../components/productspage/ProductInformation';
+import {backendwpCMSUrl} from '../../utils/backendUrl';
+
+export async  function getStaticPaths() {
+    const res = await fetch(`${backendwpCMSUrl}/graphql`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+        query: `
+            query getAllProductSlugs {
+                products(first: 100) {
+                    nodes {
+                        slug
+                    }
+                }
+            }
+        `
+        }),
+    });
+
+    const json = await res.json();
+    const products = json.data.products.nodes;
+
+    return products.map((product) => ({
+        params: { slug: product.slug },
+    }));
+}
+
+const { slug } = Astro.params;
+const res = await fetch(`${backendwpCMSUrl}/graphql`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    query: `
+      query getSingleProductQuery($slug: ID!) {
+        product(id: $slug, idType: SLUG) {
+          slug
+          title(format: RENDERED)
+          databaseId
+          content(format: RENDERED)
+          categories {
+            nodes {
+              name
+              databaseId
+            }
+          }
+          productsFields {
+            seoTitle
+            seoMetaDescription
+            productShortDescription
+            productDescription
+            price
+          }
+          featuredImage {
+            node {
+                sourceUrl(size: LARGE)
+            }
+          }
+        }
+      }
+    `,
+    variables: { slug }
+  }),
+});
+
+const { product } = (await res.json()).data;
+---
+
+<MainLayout title={product.productsFields.seoTitle} metaDescription={product.productsFields.seoMetaDescription}>
+
+    <!-- Product details section -->
+    <section class="w-full h-auto pt-40 lg:pt-42 pb-22 shadow-2xs relative products-details-pagesection">
+
+        <!-- Product Details Section -->
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Product Images -->
+                <div class="space-y-4">
+                    <ProductGallery client:only="react" data={product.content} />
+                </div>
+
+                <ProductInformation client:load productinfodata={product} />
+            </div>
+        </div>
+    </section>
+
+    <!-- promo section -->
+    <section class="relative overflow-hidden bg-[#FFDCD3]">
+        <div class="pt-16 pb-80 sm:pt-24 sm:pb-40 lg:pt-40 lg:pb-48">
+            <div class="relative mx-auto container px-4 sm:static sm:px-6 lg:px-8">
+                <div class="sm:max-w-lg">
+                    <h1 class="text-4xl text-gray-900 sm:text-6xl">All festive items Cakes & Sweets Available
+                        here</h1>
+                    <p class="mt-4 text-xl text-gray-700">Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                        Minima alias suscipit officiis omnis nisi cum similique itaque. Porro tenetur asperiores, modi
+                        esse expedita sit fugiat, sequi cupiditate debitis accusamus ex!</p>
+                </div>
+                <div>
+                    <div class="mt-10">
+                        <!-- Decorative image grid -->
+                        <div aria-hidden="true"
+                            class="pointer-events-none lg:absolute lg:inset-y-0 lg:mx-auto lg:w-full lg:container">
+                            <div
+                                class="absolute transform sm:top-0 sm:left-1/2 sm:translate-x-8 lg:top-1/2 lg:left-1/2 lg:translate-x-8 lg:-translate-y-1/2">
+                                <div class="flex items-center space-x-6 lg:space-x-8">
+                                    <div class="grid shrink-0 grid-cols-1 gap-y-6 lg:gap-y-8">
+                                        <div class="h-64 w-44 overflow-hidden rounded-lg sm:opacity-0 lg:opacity-100">
+                                            <img src="/images/promoimg1.webp" alt="Banis Bakeries"
+                                                class="size-full object-cover">
+                                        </div>
+                                        <div class="h-64 w-44 overflow-hidden rounded-lg">
+                                            <img src="/images/promoimg2.webp" alt="Banis Bakeries"
+                                                class="size-full object-cover">
+                                        </div>
+                                    </div>
+                                    <div class="grid shrink-0 grid-cols-1 gap-y-6 lg:gap-y-8">
+                                        <div class="h-64 w-44 overflow-hidden rounded-lg">
+                                            <img src="/images/promoimg3.webp" alt="Banis Bakeries"
+                                                class="size-full object-cover">
+                                        </div>
+                                        <div class="h-64 w-44 overflow-hidden rounded-lg">
+                                            <img src="/images/promoimg4.webp" alt="Banis Bakeries"
+                                                class="size-full object-cover">
+                                        </div>
+                                        <div class="h-64 w-44 overflow-hidden rounded-lg">
+                                            <img src="/images/promoimg5.webp" alt="Banis Bakeries"
+                                                class="size-full object-cover">
+                                        </div>
+                                    </div>
+                                    <div class="grid shrink-0 grid-cols-1 gap-y-6 lg:gap-y-8">
+                                        <div class="h-64 w-44 overflow-hidden rounded-lg">
+                                            <img src="/images/promoimg6.webp" alt="Banis Bakeries"
+                                                class="size-full object-cover">
+                                        </div>
+                                        <div class="h-64 w-44 overflow-hidden rounded-lg">
+                                            <img src="/images/promoimg7.webp" alt="Banis Bakeries"
+                                                class="size-full object-cover">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="/shop"
+                            class="inline-flex items-center rounded-full border border-transparent bg-primarycolor px-8 py-3 text-center font-bold text-white hover:bg-tertiarycolor">Shop
+                            Now
+                            <span class="inline-flex size-5 text-white ml-2">
+                                <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                    <path
+                                        d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our products section -->
+    <section class="ourproductssection w-full h-auto overflow-hidden shadow-[0_1px_150px_5px_rgba(0,0,0,0.1)] relative z-[1]">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="py-22">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-serif text-gray-900 mb-6">Related Products</h2>
+                </div>
+                <ProductSlider client:load />
+            </div>
+        </div>
+    </section>
+
+    <!-- imp key features -->
+    <section class="py-22 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="w-full py-10 bg-[#FFDCD3]/20 text-center rounded-2xl">
+                    <div class="bg-transparent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-primarycolor/30">
+                        <svg class="w-8 h-8 text-primarycolor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl mb-2">Cash on Delivery</h3>
+                    <p class="text-gray-600">Pay when you receive your order</p>
+                </div>
+                <div class="w-full py-10 bg-[#FFDCD3]/20 text-center rounded-2xl">
+                    <div class="bg-transparent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-primarycolor/30">
+                        <svg class="w-8 h-8 text-primarycolor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl mb-2">3 Hour Delivery</h3>
+                    <p class="text-gray-600">Fast delivery within the city</p>
+                </div>
+                <div class="w-full py-10 bg-[#FFDCD3]/20 text-center rounded-2xl">
+                    <div class="bg-transparent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-primarycolor/30">
+                        <svg class="w-8 h-8 text-primarycolor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl mb-2">Free Delivery</h3>
+                    <p class="text-gray-600">On orders above $50</p>
+                </div>
+                <div class="w-full py-10 bg-[#FFDCD3]/20 text-center rounded-2xl">
+                    <div class="bg-transparent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-primarycolor/30">
+                        <svg class="w-8 h-8 text-primarycolor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl mb-2">Secure Payment</h3>
+                    <p class="text-gray-600">100% secure transactions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- testimonial section -->
+    <section class="bg-[#FFFBEF] py-22 px-4 sm:px-6 lg:px-8 testimonial-section">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-4xl text-gray-900 mb-4">What Our Clients Say</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Discover why thousands of customers love our freshly
+                    baked goods and exceptional service</p>
+            </div>
+            <TestimonialSlider client:load />
+        </div>
+    </section>
+</MainLayout>

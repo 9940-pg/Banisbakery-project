@@ -1,0 +1,280 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import HeroSectionSlider from '../components/homepage/HeroSectionSlider';
+import ProductSlider from '../components/homepage/ProductSlider'
+import CategorySlider from '../components/homepage/CategorySlider';
+import HotDealsProducts from '../components/homepage/HotDealsProducts';
+import TestimonialSlider from '../components/homepage/TestimonialSlider';
+---
+
+<MainLayout title="Banis Bakeries" metaDescription="Banis Bakeries - Premium Cakes and Desserts Made with Love">
+
+	<!-- Hero Section with Carousel -->
+    <section class="relative overflow-hidden bg-[#FFFBEF] py-5">
+        <div class="w-full h-auto mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row">
+            <div class="w-full h-auto flex flex-col justify-center lg:w-[30%] pt-42 pb-10 lg:pt-40 lg:pb-0">
+                <div class="block">
+                    <h1 class="text-4xl lg:text-5xl text-black font-bold mb-10 leading-tight">Indulging Signature Cakes <br>&amp;
+                        Premium
+                        Cakes</h1>
+                    <a href="/shop"
+                        class="inline-flex items-center rounded-full border border-transparent bg-primarycolor px-8 py-3 text-center font-bold text-white hover:bg-tertiarycolor">Shop
+                        Now
+                        <span class="inline-flex size-5 text-white ml-2">
+                            <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <path
+                                    d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <HeroSectionSlider client:only="react" />
+        </div>
+    </section>
+
+    <!-- Our products section -->
+    <section class="ourproductssection w-full h-auto overflow-hidden">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="py-16">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-serif text-gray-900 mb-6">Our Products</h2>
+                    <p class="text-gray-700 text-lg max-w-4xl mx-auto leading-relaxed mb-8">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci voluptatem sapiente minus,
+                        odit
+                        numquam molestias provident, rem distinctio, quo aliquid obcaecati! Minus fugit optio ratione
+                        ipsam
+                        reiciendis nulla libero vero!
+                    </p>
+                </div>
+                <ProductSlider client:load />
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured section -->
+     <section class="w-full h-auto bg-[#FFFBEF] py-28">
+         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                 <!-- Left Content -->
+                 <div class="order-2">
+                     <h2 class="text-4xl lg:text-5xl text-gray-900 leading-tight mb-6">
+                         All festive items Cakes & Sweets <span class="text-primarycolor">Available here</span>
+                     </h2>
+                     <p class="text-lg lg:text-xl text-gray-600 mb-8 leading-relaxed">
+                         Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci voluptatem sapiente minus, odit numquam molestias provident, rem distinctio, quo aliquid obcaecati! Minus fugit optio ratione ipsam reiciendis nulla libero vero!
+                     </p>
+                     <a href="/shop"
+                        class="inline-flex items-center rounded-full border border-transparent bg-primarycolor px-8 py-3 text-center font-bold text-white hover:bg-tertiarycolor">Shop
+                        Now
+                        <span class="inline-flex size-5 text-white ml-2">
+                            <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <path
+                                    d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                            </svg>
+                        </span>
+                    </a>
+                 </div>
+     
+                 <!-- Right Images Grid -->
+                 <div class="order-1">
+                     <div class="grid grid-cols-2 gap-4">
+                         <!-- Top Left - Large Image -->
+                         <div class="col-span-1 row-span-2">
+                             <img src="/images/promoimg5.webp" 
+                                  alt="Banis Bakeries" 
+                                  class="w-full h-full object-cover rounded-lg shadow-lg">
+                         </div>
+                         
+                         <!-- Top Right -->
+                         <div class="col-span-1">
+                             <img src="/images/promoimg2.webp" 
+                                  alt="Banis Bakeries" 
+                                  class="w-full h-72 object-cover rounded-lg shadow-lg">
+                         </div>
+                         
+                         <!-- Middle Right -->
+                         <div class="col-span-1">
+                             <img src="/images/promoimg3.webp" 
+                                  alt="Banis Bakeries" 
+                                  class="w-full h-72 object-cover rounded-lg shadow-lg">
+                         </div>
+                     </div>
+                     
+                     <!-- Bottom Row -->
+                     <div class="grid grid-cols-3 gap-4 mt-4">
+                         <div class="col-span-1">
+                             <img src="/images/promoimg4.webp" 
+                                  alt="Banis Bakeries" 
+                                  class="w-full h-32 lg:h-60 object-cover rounded-lg shadow-lg">
+                         </div>
+                         
+                         <div class="col-span-1">
+                             <img src="/images/promoimg7.webp" 
+                                  alt="Banis Bakeries" 
+                                  class="w-full h-32 lg:h-60 object-cover rounded-lg shadow-lg">
+                         </div>
+                         
+                         <div class="col-span-1">
+                             <img src="/images/promoimg6.webp" 
+                                  alt="Banis Bakeries" 
+                                  class="w-full h-32 lg:h-60 object-cover rounded-lg shadow-lg">
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </section>
+
+    <!-- Shop by Categories -->
+    <section class="container mx-auto px-4 sm:px-6 lg:px-8 py-22 shopby-category-section">
+        <!-- Header Section -->
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-4xl text-gray-900">Shop by Category</h2>
+            <a href="/shop"
+                class="text-primarycolor hover:text-tertiarycolor text-sm font-medium border-b border-primarycolor hover:border-tertiarycolor transition-colors">
+                View all products
+            </a>
+        </div>
+        <CategorySlider client:load />
+    </section>
+
+    <!-- Promo section -->
+    <section class="relative bg-[#FFDCD3] overflow-hidden">
+        <div class="relative min-h-screen flex flex-col lg:flex-row">
+            <!-- Left Content -->
+            <div class="w-full lg:w-1/2 flex items-center px-4 sm:px-6 lg:px-8 pt-20 pb-10">
+                <div class="max-w-xl">
+                    <h2
+                        class="text-4xl lg:text-5xl font-bold text-black leading-tight mb-6">
+                        Indulge in our freshly baked cakes & Specials & Sweets
+                    </h2>
+                    <p class="text-lg text-black mb-8">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci voluptatem sapiente minus, odit numquam molestias provident, rem distinctio, quo aliquid obcaecati! Minus fugit optio ratione ipsam reiciendis nulla libero vero!</p>
+                    <a href="/shop"
+                        class="inline-flex items-center rounded-full border border-transparent bg-primarycolor px-8 py-3 text-center font-bold text-white hover:bg-tertiarycolor">Shop
+                        Now
+                        <span class="inline-flex size-5 text-white ml-2">
+                            <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <path
+                                    d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Image Section -->
+            <div class="w-full lg:w-1/2 relative">
+                <!-- Main Image Container -->
+                <div class="relative h-[500px] lg:h-full">
+                    <!-- First Image (Handyman) -->
+                    <div
+                        class="absolute top-10 inset-0 w-3/4 h-3/4 rounded-full overflow-hidden border-8 border-white/30 shadow-2xl">
+                        <img src="/images/featureimg1.webp"
+                            alt="Banis Bakeries" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Second Image (Service Professional) -->
+                    <div
+                        class="absolute bottom-5 right-10 w-2/3 h-2/3 rounded-full overflow-hidden border-8 border-white/30 shadow-2xl">
+                        <img src="/images/featureimg2.webp"
+                            alt="Service professional giving thumbs up" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Green Circle Decoration -->
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-primarycolor/10 rounded-full">
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-primarycolor/10 rounded-full">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Background Decorative Elements -->
+            <div class="absolute top-0 left-0 w-full h-full pointer-events-none">
+                <div class="absolute top-1/4 left-1/4 w-4 h-4 bg-primarycolor/20 rounded-full"></div>
+                <div class="absolute top-1/3 right-1/3 w-6 h-6 bg-primarycolor/20 rounded-full"></div>
+                <div class="absolute bottom-1/4 left-1/3 w-5 h-5 bg-primarycolor/20 rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hot Deals section -->
+    <section class="bg-[#FFFBEF] hotdealsproducts">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="py-22">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-4xl text-gray-900">Hot Deals</h2>
+                    <a href="/shop"
+                        class="text-primarycolor hover:text-tertiarycolor text-sm font-medium border-b border-primarycolor hover:border-tertiarycolor transition-colors">
+                        View all products
+                    </a>
+                </div>
+                <HotDealsProducts client:load />
+            </div>
+        </div>
+    </section>
+
+    <!-- imp key features -->
+    <section class="py-22 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="w-full py-10 bg-[#FFDCD3]/20 text-center rounded-2xl">
+                    <div class="bg-transparent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-primarycolor/30">
+                        <svg class="w-8 h-8 text-primarycolor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl mb-2">Cash on Delivery</h3>
+                    <p class="text-gray-600">Pay when you receive your order</p>
+                </div>
+                <div class="w-full py-10 bg-[#FFDCD3]/20 text-center rounded-2xl">
+                    <div class="bg-transparent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-primarycolor/30">
+                        <svg class="w-8 h-8 text-primarycolor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl mb-2">3 Hour Delivery</h3>
+                    <p class="text-gray-600">Fast delivery within the city</p>
+                </div>
+                <div class="w-full py-10 bg-[#FFDCD3]/20 text-center rounded-2xl">
+                    <div class="bg-transparent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-primarycolor/30">
+                        <svg class="w-8 h-8 text-primarycolor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl mb-2">Free Delivery</h3>
+                    <p class="text-gray-600">On orders above $50</p>
+                </div>
+                <div class="w-full py-10 bg-[#FFDCD3]/20 text-center rounded-2xl">
+                    <div class="bg-transparent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 border border-primarycolor/30">
+                        <svg class="w-8 h-8 text-primarycolor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl mb-2">Secure Payment</h3>
+                    <p class="text-gray-600">100% secure transactions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- testimonial section -->
+    <section class="bg-[#FFFBEF] py-22 px-4 sm:px-6 lg:px-8 testimonial-section">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-4xl text-gray-900 mb-4">What Our Clients Say</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Discover why thousands of customers love our freshly
+                    baked goods and exceptional service</p>
+            </div>
+            <TestimonialSlider client:load />
+        </div>
+    </section>
+
+</MainLayout>
