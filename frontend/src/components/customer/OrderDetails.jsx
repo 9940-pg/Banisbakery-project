@@ -121,7 +121,7 @@ export default function OrderDetails({ orderId }) {
         <body>
           <div class="invoice">
             <div class="header">
-              <img src="/logo.png" alt="Banis Bakeries Logo" />
+              <img src="/logo-final.svg" alt="Banis Bakeries Logo" />
               <h1>Banis Bakeries</h1>
               <p>Delight in Every Bite 🍰</p>
               <p>Email: support@banisbakeries.ae | Phone: +971-55-123-4567</p>

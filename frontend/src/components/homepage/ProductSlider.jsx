@@ -75,7 +75,8 @@ const ProductSlider = () => {
     const handleBuyNow = (product) => {
         const cartItem = {
             databaseId: product.databaseId,
-            image: product.featuredImage.node.sourceUrl,
+            image: product.featuredImage?.node?.sourceUrl || '/images/product1.jpg'
+,
             title: product.title,
             slug: product.slug,
             price: product.productsFields.price,
@@ -165,7 +166,8 @@ const ProductSlider = () => {
                             <a href={`/products/${product.slug}`} className='block w-full'>
                                 <div className="aspect-square mb-4 overflow-hidden rounded-xl block">
                                     <img
-                                        src={product.featuredImage.node.sourceUrl}
+                                        src={product.featuredImage?.node?.sourceUrl || '/images/product1.jpg'
+}
                                         alt="Banis Bakeries"
                                         className="w-full h-full object-cover"
                                     />

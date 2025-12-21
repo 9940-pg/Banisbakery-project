@@ -88,6 +88,9 @@ const AllProducts = () => {
     const endIndex = startIndex + productsPerPage;
     const currentProducts = filteredAndSortedProducts.slice(startIndex, endIndex);
 
+    console.log(data, error, isLoading, currentProducts);
+
+
     // Early returns after all hooks
     if (error) return <div>Failed to load products.</div>;
     if (isLoading) return <div>Loading products...</div>;
@@ -299,7 +302,8 @@ const AllProducts = () => {
                                 <div className="product-card bg-white p-6 text-center">
                                     <a href={`/products/${product.slug}`} className='block w-full'>
                                         <div className="aspect-square mb-4 overflow-hidden rounded-xl">
-                                            <img src={product.featuredImage.node.sourceUrl} alt="Banis Bakeries" className="w-full h-full object-cover" />
+                                            <img src={product.featuredImage?.node?.sourceUrl || '/placeholder.png'
+} alt="Banis Bakeries" className="w-full h-full object-cover" />
                                         </div>
                                         <div className="mb-2">
                                             <p className="text-sm text-gray-600 font-medium">Dhs. {product.productsFields.price}</p>

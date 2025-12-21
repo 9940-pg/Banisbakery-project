@@ -41,7 +41,8 @@ const HotDealsProducts = () => {
     const handleBuyNow = (product) => {
         const cartItem = {
             databaseId: product.databaseId,
-            image: product.featuredImage.node.sourceUrl,
+            image: product.featuredImage?.node?.sourceUrl || '/images/product1.jpg'
+,
             title: product.title,
             slug: product.slug,
             price: product.productsFields.price,
@@ -79,7 +80,8 @@ const HotDealsProducts = () => {
                             <div className="product-card bg-white p-6 text-center">
                                 <a href={`/products/${product.slug}`} className='block w-full'>
                                     <div className="aspect-square mb-4 overflow-hidden rounded-xl">
-                                        <img src={product.featuredImage.node.sourceUrl} alt="Banis Bakeries" className="w-full h-full object-cover" />
+                                        <img src={product.featuredImage?.node?.sourceUrl || '/images/product1.jpg'
+} alt="Banis Bakeries" className="w-full h-full object-cover" />
                                     </div>
                                     <div className="mb-2">
                                         <p className="text-sm text-gray-600 font-medium">Dhs. {product.productsFields.price}</p>

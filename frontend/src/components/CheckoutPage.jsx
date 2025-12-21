@@ -1,14 +1,30 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { backendUrl } from '../utils/backendUrl';
+import { loadStripe } from '@stripe/stripe-js';
+import { Elements } from "@stripe/react-stripe-js";
 
-export default function CheckoutPage() {
-    const [cartItems, setCartItems] = useState([]);
+import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
+
+
+
+
+const stripePromise = loadStripe(import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY);
+
+
+
+
+
+function CheckoutPage() {
+    const stripe = useStripe();
+const elements = useElements();
+ const [cartItems, setCartItems] = useState([]);
     const [loading, setLoading] = useState(false);
     const [orderSuccess, setOrderSuccess] = useState(false);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [showAuthModal, setShowAuthModal] = useState(false);
     const [authMode, setAuthMode] = useState('login'); // 'login' or 'register'
+    
 
     // Auth form data
     const [authData, setAuthData] = useState({
@@ -162,70 +178,147 @@ export default function CheckoutPage() {
     };
 
     // Handle place order
-    const handlePlaceOrder = async (e) => {
-        e.preventDefault();
+const handlePlaceOrder = async (e) => {
+    e.preventDefault();
 
-        // Check authentication first
-        if (!isAuthenticated) {
-            setShowAuthModal(true);
-            return;
-        }
+    if (!isAuthenticated) {
+        setShowAuthModal(true);
+        return;
+    }
 
-        setLoading(true);
+    if (cartItems.length === 0) {
+        alert('Your cart is empty.');
+        return;
+    }
 
-        try {
-            const token = localStorage.getItem('authToken');
+    if (formData.paymentMethod === 'card' && !stripe) {
+        alert('Stripe has not loaded yet.');
+        return;
+    }
 
-            // Prepare order items from cart
-            const orderItems = cartItems.map(item => ({
-                databaseId: item.databaseId,
-                quantity: item.quantity
-            }));
+    setLoading(true);
 
-            // Prepare order data
-            const orderData = {
-                orderId: null,
-                orderItems: orderItems,
-                paymentMethod: formData.paymentMethod,
-                shippingAddress: formData.shippingAddress,
-                billingAddress: formData.sameAsShipping ? formData.shippingAddress : formData.billingAddress,
-                deliveryDate: formData.deliveryDate,
-                deliveryTime: formData.deliveryTime,
-                orderNotes: formData.orderNotes,
-                discountAmount: formData.discountAmount
-            };
+    try {
+        const token = localStorage.getItem('authToken');
 
-            const response = await axios.post(`${backendUrl}/api/orders`, orderData, {
+        // 1️⃣ Prepare order items
+        const orderItems = cartItems.map(item => ({
+            databaseId: item.databaseId,
+            quantity: item.quantity
+        }));
+
+        // 2️⃣ Prepare order data
+        const orderData = {
+            orderItems: orderItems,
+            paymentMethod: formData.paymentMethod,
+            shippingAddress: formData.shippingAddress,
+            billingAddress: formData.sameAsShipping
+                ? { ...formData.shippingAddress }
+                : formData.billingAddress,
+            deliveryDate: formData.deliveryDate,
+            deliveryTime: formData.deliveryTime,
+            orderNotes: formData.orderNotes,
+            discountAmount: formData.discountAmount
+        };
+
+        // 3️⃣ Create order in backend
+        const orderResponse = await axios.post(`${backendUrl}/api/orders`, orderData, {
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: token.startsWith("Bearer ") ? token : `Bearer ${token}`,
+            }
+        });
+
+        const order = orderResponse.data.data.order; // order.id exists
+        let paymentIntentId = null;
+
+        // 4️⃣ If payment method is card, create Stripe PaymentIntent
+        if (formData.paymentMethod === 'card') {
+            const paymentRes = await axios.post(`${backendUrl}/api/payments/create-intent`, {
+                orderId: order.id,
+                paymentMethod: 'stripe'
+            }, {
                 headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
+                    "Content-Type": "application/json",
+                    Authorization: token.startsWith("Bearer ") ? token : `Bearer ${token}`,
                 }
             });
 
-            console.log('Order placed successfully:', response.data);
+            const clientSecret = paymentRes.data.data.clientSecret;
 
-            // Clear cart
-            localStorage.removeItem('cartItems');
-            setCartItems([]);
-            setOrderSuccess(true);
-
-            // Scroll to top
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-        } catch (error) {
-            console.error('Order error:', error);
-            if (error.response?.status === 401) {
-                alert('Session expired. Please login again.');
-                localStorage.removeItem('authToken');
-                setIsAuthenticated(false);
-                setShowAuthModal(true);
-            } else {
-                alert('Failed to place order. Please try again.');
+            // 5️⃣ Confirm payment with Stripe
+            const cardElement = elements.getElement(CardElement);
+            if (!cardElement) {
+                alert('Card details not loaded yet.');
+                setLoading(false);
+                return;
             }
-        } finally {
-            setLoading(false);
+
+            const paymentResult = await stripe.confirmCardPayment(clientSecret, {
+                payment_method: {
+                    card: cardElement,
+                    billing_details: {
+                        name: formData.billingAddress.firstName + " " + formData.billingAddress.lastName,
+                        email: authData.email || undefined,
+                        address: {
+                            line1: formData.billingAddress.address1,
+                            city: formData.billingAddress.city,
+                            state: formData.billingAddress.state,
+                            postal_code: formData.billingAddress.postalCode,
+                            country: formData.billingAddress.country
+                        }
+                    }
+                }
+            });
+
+            if (paymentResult.error) {
+                alert(paymentResult.error.message);
+
+                // Record payment failure in backend
+                await axios.post(`${backendUrl}/api/payments/failure`, {
+                    paymentIntentId: paymentResult.paymentIntent?.id,
+                    failureReason: paymentResult.error.message
+                }, {
+                    headers: {
+                        Authorization: token.startsWith("Bearer ") ? token : `Bearer ${token}`
+                    }
+                });
+
+                setLoading(false);
+                return;
+            }
+
+            paymentIntentId = paymentResult.paymentIntent.id;
+
+            // 6️⃣ Confirm payment in backend
+            await axios.post(`${backendUrl}/api/payments/confirm`, {
+                paymentIntentId: paymentIntentId
+            }, {
+                headers: {
+                    Authorization: token.startsWith("Bearer ") ? token : `Bearer ${token}`
+                }
+            });
         }
-    };
+
+        // 7️⃣ Final success actions
+        console.log('Order placed successfully:', orderResponse.data);
+
+        localStorage.removeItem('cartItems');
+        setCartItems([]);
+        setOrderSuccess(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    } catch (error) {
+        console.error('Order error:', error);
+        alert('Failed to place order. Please try again.');
+    } finally {
+        setLoading(false);
+    }
+};
+
+
+
+
 
     // Success screen
     if (orderSuccess) {
@@ -598,33 +691,63 @@ export default function CheckoutPage() {
                                 </div>
 
                                 {/* Payment Method */}
-                                <div className="bg-white rounded-lg shadow-sm p-6">
-                                    <h2 className="text-xl font-bold text-gray-900 mb-4">Payment Method</h2>
-                                    <div className="space-y-3">
-                                        <label className="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-primarycolor transition-colors">
-                                            <input
-                                                type="radio"
-                                                name="paymentMethod"
-                                                value="cash"
-                                                checked={formData.paymentMethod === 'cash'}
-                                                onChange={(e) => handleInputChange(null, 'paymentMethod', e.target.value)}
-                                                className="w-4 h-4 text-primarycolor"
-                                            />
-                                            <span className="ml-3 font-medium text-gray-900">Cash on Delivery</span>
-                                        </label>
-                                        <label className="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-primarycolor transition-colors">
-                                            <input
-                                                type="radio"
-                                                name="paymentMethod"
-                                                value="card"
-                                                checked={formData.paymentMethod === 'card'}
-                                                onChange={(e) => handleInputChange(null, 'paymentMethod', e.target.value)}
-                                                className="w-4 h-4 text-primarycolor"
-                                            />
-                                            <span className="ml-3 font-medium text-gray-900">Credit/Debit Card</span>
-                                        </label>
-                                    </div>
-                                </div>
+                            {/* Payment Method */}
+<div className="bg-white rounded-lg shadow-sm p-6">
+    <h2 className="text-xl font-bold text-gray-900 mb-4">Payment Method</h2>
+    <div className="space-y-3">
+        <label className="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-primarycolor transition-colors">
+            <input
+                type="radio"
+                name="paymentMethod"
+                value="cash"
+                checked={formData.paymentMethod === 'cash'}
+                onChange={(e) => handleInputChange(null, 'paymentMethod', e.target.value)}
+                className="w-4 h-4 text-primarycolor"
+            />
+            <span className="ml-3 font-medium text-gray-900">Cash on Delivery</span>
+        </label>
+
+        <label className="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-primarycolor transition-colors">
+            <input
+                type="radio"
+                name="paymentMethod"
+                value="card"
+                checked={formData.paymentMethod === 'card'}
+                onChange={(e) => handleInputChange(null, 'paymentMethod', e.target.value)}
+                className="w-4 h-4 text-primarycolor"
+            />
+            <span className="ml-3 font-medium text-gray-900">Credit/Debit Card</span>
+        </label>
+
+        {/* Stripe Card Input */}
+{formData.paymentMethod === "card" && (
+  <div className="mt-4">
+    <label className="block text-gray-700 font-semibold mb-2 text-lg">
+      Card Details
+    </label>
+    <div className="border rounded-lg p-3 bg-white">
+      <CardElement
+        options={{
+          style: {
+            base: {
+              fontSize: "16px",
+              color: "#000",
+              "::placeholder": { color: "#888" },
+            },
+            invalid: {
+              color: "#e5424d",
+            },
+          },
+        }}
+        className="w-full p-3 border border-gray-300 rounded-lg bg-white"
+      />
+    </div>
+  </div>
+)}
+
+    </div>
+</div>
+
 
                                 {/* Order Notes */}
                                 <div className="bg-white rounded-lg shadow-sm p-6">
@@ -708,5 +831,14 @@ export default function CheckoutPage() {
                 </div>
             </div>
         </>
+    );
+}
+
+
+export default function CheckoutPageWrapper() {
+    return (
+        <Elements stripe={stripePromise}>
+            <CheckoutPage />
+        </Elements>
     );
 }
