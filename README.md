@@ -1,5 +1,3 @@
-
-
 🍰 Bani’s Bakery – Full Stack Global Web Application
 
 A high-performance full stack bakery platform developed as part of a global internship collaboration project (Dubai-based). The application focuses on delivering a premium digital experience through advanced frontend architecture, scalable backend integration, and seamless user interaction.
@@ -15,7 +13,7 @@ Leveraged AI-assisted development tools to improve efficiency and workflow
 🛠️ Tech Stack
 
 Frontend: Astro.js, React (if used), Tailwind CSS, HTML5, CSS3, JavaScript
-Backend: Node.js / API Integration (update if applicable)
+Backend: Next.Js Express.Js Node.js / SQL API Integration
 Other: Payment Gateway Integration, REST APIs
 Tools: Git, GitHub, Vercel, AI-assisted development tools
 
@@ -29,7 +27,6 @@ Dynamic content rendering using API integrations
 Secure and seamless payment workflow
 Visually rich gallery for product showcase
 Performance-optimized architecture using Astro
-
 💡 Key Contributions
 Contributed to frontend development and UI optimization
 Improved user experience and visual presentation
